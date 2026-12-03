@@ -1,0 +1,13 @@
+# Archivos personales de lluvia de ideas / marca
+propuestas_nombres.txt
+
+# Respaldos locales exportados desde el editor
+carta-*.json
+*.json
+
+# Variables de entorno, logs y archivos del sistema
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1UP Café — Generador de Carta A4 (Estilo Oliver)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Great+Vibes&family=Lora:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- PANEL LATERAL NO-CODE -->
+    <aside class="editor-sidebar" aria-label="Panel editor de carta">
+      <header class="sidebar-header">
+        <div>
+          <span class="badge-nocode">Editor No-Code</span>
+          <h1>1UP Café · Carta A4</h1>
+        </div>
+        <button id="btn-print" class="btn-primary" type="button">
+          Exportar PDF A4
+        </button>
+      </header>
+
+      <p class="sidebar-hint">
+        Edita nombres, precios, apaga secciones de temporada o sube tus fuentes. Guardado automático.
+      </p>
+
+      <nav class="sidebar-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="marca" type="button">Marca</button>
+        <button class="tab-btn" data-tab="cara1" type="button">Cara 1</button>
+        <button class="tab-btn" data-tab="cara2" type="button">Cara 2</button>
+        <button class="tab-btn" data-tab="fuentes" type="button">Fuentes</button>
+        <button class="tab-btn" data-tab="media" type="button">Foto/QR</button>
+      </nav>
+
+      <div class="sidebar-body">
+        <!-- TAB: MARCA & ESTILO -->
+        <section id="tab-marca" class="tab-panel active">
+          <div class="field-group">
+            <label for="input-brand-name">Nombre de la cafetería</label>
+            <input id="input-brand-name" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-brand-sub1">Descriptor línea 1 (junto al logo)</label>
+            <input id="input-brand-sub1" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-brand-sub2">Descriptor línea 2 (junto al logo)</label>
+            <input id="input-brand-sub2" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-footer-note">Nota discreta al pie (Cara 2)</label>
+            <input id="input-footer-note" type="text" />
+          </div>
+
+          <div class="field-group">
+            <label>Color de Fondo / Papel (Base Sensorial)</label>
+            <div class="palette-swatches">
+              <button type="button" class="swatch-btn" data-paper="marfil">
+                <span class="swatch-dot" style="background:#FAF7F2"></span>
+                Marfil Oliver (Calidez y crema artesanal)
+              </button>
+              <button type="button" class="swatch-btn" data-paper="blanco">
+                <span class="swatch-dot" style="background:#FFFFFF"></span>
+                Blanco Editorial (Máximo contraste y pureza)
+              </button>
+              <button type="button" class="swatch-btn" data-paper="mantequilla">
+                <span class="swatch-dot" style="background:#F6EFE2"></span>
+                Crema Mantequilla (Evoca masas tibias)
+              </button>
+              <button type="button" class="swatch-btn" data-paper="perla">
+                <span class="swatch-dot" style="background:#F2F0EC"></span>
+                Gris Perla Cálido (Sobriedad club privado)
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Paleta de Acento (Tinta y Recuadros)</label>
+            <div class="palette-swatches">
+              <button type="button" class="swatch-btn" data-palette="espresso">
+                <span class="swatch-dot" style="background:#261C15"></span>
+                Espresso &amp; Oro (Cacao tostado)
+              </button>
+              <button type="button" class="swatch-btn" data-palette="marino">
+                <span class="swatch-dot" style="background:#1F2D3D"></span>
+                Azul Marino &amp; Oro (Club Oliver)
+              </button>
+              <button type="button" class="swatch-btn" data-palette="burdeos">
+                <span class="swatch-dot" style="background:#6E2634"></span>
+                Burdeos &amp; Oro (Frutos rojos)
+              </button>
+              <button type="button" class="swatch-btn" data-palette="salvia">
+                <span class="swatch-dot" style="background:#425949"></span>
+                Verde Salvia &amp; Oro (Frescura natural)
+              </button>
+              <button type="button" class="swatch-btn" data-palette="terracota">
+                <span class="swatch-dot" style="background:#8F432E"></span>
+                Terracota &amp; Oro (Masas tibias)
+              </button>
+              <button type="button" class="swatch-btn" data-palette="ciruela">
+                <span class="swatch-dot" style="background:#55354B"></span>
+                Ciruela &amp; Oro (Vainilla y bayas)
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group checkbox-row">
+            <input id="input-show-sketches" type="checkbox" />
+            <label for="input-show-sketches">Mostrar mini ilustraciones lineales (bocetos)</label>
+          </div>
+
+          <div class="backup-actions">
+            <button id="btn-export-json" class="btn-secondary" type="button">Guardar respaldo (.json)</button>
+            <label class="btn-secondary file-label">
+              Cargar respaldo
+              <input id="input-import-json" type="file" accept=".json" hidden />
+            </label>
+            <button id="btn-reset" class="btn-danger" type="button">Restaurar carta inicial</button>
+          </div>
+        </section>
+
+        <!-- TAB: CARA 1 -->
+        <section id="tab-cara1" class="tab-panel">
+          <div id="editor-cara1"></div>
+        </section>
+
+        <!-- TAB: CARA 2 -->
+        <section id="tab-cara2" class="tab-panel">
+          <div id="editor-cara2"></div>
+        </section>
+
+        <!-- TAB: FUENTES -->
+        <section id="tab-fuentes" class="tab-panel">
+          <div id="editor-fuentes"></div>
+        </section>
+
+        <!-- TAB: FOTO & QR -->
+        <section id="tab-media" class="tab-panel">
+          <div class="field-group">
+            <label for="input-tag-left">Etiqueta izquierda sobre la foto</label>
+            <input id="input-tag-left" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-tag-top">Etiqueta superior derecha sobre la foto</label>
+            <input id="input-tag-top" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-tag-bottom">Etiqueta principal inferior sobre la foto</label>
+            <input id="input-tag-bottom" type="text" />
+          </div>
+          <div class="field-group">
+            <label>Fotografía "Mesa Completa" (Food Porn)</label>
+            <p class="sidebar-hint" style="margin:0 0 8px;padding:7px 9px;border-radius:5px;">
+              Medida recomendada: <strong>1200 × 750 px</strong> (horizontal 16:10 · equivale a 92 × 55 mm a 300 DPI para impresión A4 nítida).
+            </p>
+            <label class="btn-secondary file-label full-width">
+              Subir foto desde tu PC
+              <input id="input-photo-file" type="file" accept="image/*" hidden />
+            </label>
+            <button id="btn-clear-photo" class="btn-link" type="button">Usar foto realista por defecto</button>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="field-group">
+            <label for="input-qr-text">Texto junto al código QR</label>
+            <input id="input-qr-text" type="text" />
+          </div>
+          <div class="field-group">
+            <label for="input-qr-url">Enlace del QR (Instagram / Mini-juego)</label>
+            <input id="input-qr-url" type="url" placeholder="https://..." />
+          </div>
+          <div class="field-group">
+            <label>O sube tu propia imagen de QR</label>
+            <label class="btn-secondary file-label full-width">
+              Subir imagen QR (.png / .jpg)
+              <input id="input-qr-file" type="file" accept="image/*" hidden />
+            </label>
+            <button id="btn-clear-qr" class="btn-link" type="button">Generar QR automático desde enlace</button>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- PREVISUALIZACIÓN A4 EN VIVO -->
+    <main class="preview-workspace">
+      <div class="preview-toolbar">
+        <div class="toolbar-left">
+          <span>Vista previa A4 (210 × 297 mm · Doble cara)</span>
+          <span id="overflow-status" class="fit-badge ok">✓ Encaje A4 perfecto</span>
+        </div>
+        <div class="zoom-controls">
+          <button id="btn-zoom-out" type="button" title="Alejar">−</button>
+          <span id="zoom-label">75%</span>
+          <button id="btn-zoom-in" type="button" title="Acercar">+</button>
+        </div>
+      </div>
+
+      <div id="pages-stage" class="pages-stage">
+        <!-- CARA 1 -->
+        <article class="a4-page" id="page-1">
+          <div class="oliver-frame">
+            <header class="page-header-cara1">
+              <div class="oliver-brand-lockup">
+                <h2 id="render-brand-name" class="brand-title">1UP CAFÉ</h2>
+                <div class="brand-script-stack">
+                  <span id="render-brand-sub1">Waffles</span>
+                  <span id="render-brand-sub2">&amp; Frappés</span>
+                </div>
+              </div>
+            </header>
+
+            <div class="cara1-grid">
+              <!-- COLUMNA IZQUIERDA: BEBIDAS -->
+              <div class="col-left">
+                <section class="menu-section dotted-bottom" id="render-jugos"></section>
+                <section class="menu-section dotted-bottom" id="render-mocktails"></section>
+                <section class="menu-section" id="render-frappes"></section>
+              </div>
+
+              <!-- COLUMNA DERECHA: LOS FAVORITOS 1UP + CAFÉ + ESCENA MESA COMPLETA -->
+              <div class="col-right">
+                <section class="chamfer-box highlight-box titled-on-border" id="render-combos"></section>
+
+                <section class="chamfer-box subtle-box titled-on-border" id="render-cafes"></section>
+
+                <figure class="food-porn-card">
+                  <img id="render-photo" alt="Mesa Completa 1UP Café" />
+                  <span id="render-tag-left" class="photo-callout callout-left"></span>
+                  <span id="render-tag-top" class="photo-callout callout-top"></span>
+                  <figcaption id="render-tag-bottom" class="photo-callout callout-bottom"></figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <footer class="page-footer">
+              <div class="qr-block">
+                <img id="render-qr-1" class="qr-img" alt="Código QR" />
+                <span id="render-qr-text-1" class="qr-caption"></span>
+              </div>
+              <span class="footer-code">1UP · CARTA 01</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- CARA 2 -->
+        <article class="a4-page" id="page-2">
+          <div class="oliver-frame">
+            <header class="page-header-cara2">
+              <span class="mini-brand" id="render-brand-name-2">1UP CAFÉ</span>
+              <span class="mini-divider">·</span>
+              <span class="mini-subtitle">Masas al momento, Heladería &amp; Vitrina</span>
+            </header>
+
+            <div class="cara2-grid">
+              <div class="cara2-top-cols">
+                <section class="chamfer-box subtle-box titled-on-border" id="render-waffles"></section>
+                <section class="chamfer-box subtle-box titled-on-border" id="render-crepes"></section>
+              </div>
+
+              <div class="dotted-divider"></div>
+
+              <div class="cara2-mid-cols">
+                <section class="menu-section" id="render-heladeria"></section>
+                <section class="menu-section" id="render-vitrina"></section>
+              </div>
+
+              <section class="chamfer-box highlight-box titled-on-border upsell-box" id="render-upsell"></section>
+            </div>
+
+            <footer class="page-footer">
+              <div class="qr-block">
+                <img id="render-qr-2" class="qr-img" alt="Código QR" />
+                <span id="render-qr-text-2" class="qr-caption"></span>
+              </div>
+              <span id="render-footer-note" class="footer-note"></span>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
